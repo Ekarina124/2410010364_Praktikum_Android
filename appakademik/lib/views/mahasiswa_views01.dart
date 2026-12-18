@@ -4,6 +4,7 @@ import '../controllers/mahasiswa_controller.dart';
 //import '../models/mahasiswa.dart';
 import 'tambah_mahasiswa.dart';
 import 'ubah_mahasiswa.dart';
+import '../utils/cetak_pdf.dart';
 
 class MahasiswaView extends StatelessWidget {
   final MahasiswaController controller = Get.put(MahasiswaController());
@@ -13,7 +14,18 @@ class MahasiswaView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Data Mahasiswa")),
+      appBar: AppBar(
+        title: Text("Data Mahasiswa"),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.picture_as_pdf),
+            tooltip: 'Cetak PDF',
+            onPressed: () {
+              cetakPDF(controller.mahasiswaList.toList());
+            },
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Expanded(

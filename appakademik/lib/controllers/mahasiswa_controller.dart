@@ -22,8 +22,9 @@ class MahasiswaController extends GetxController {
     final response = await http.get(Uri.parse(apiUrl));
     if (response.statusCode == 200) {
       List<dynamic> data = json.decode(response.body);
-      mahasiswaList.value =
-          data.map((item) => Mahasiswa.fromJson(item)).toList();
+      mahasiswaList.value = data
+          .map((item) => Mahasiswa.fromJson(item))
+          .toList();
     } else {
       throw Exception('Gagal Ambil Data mahasiswa');
     }
@@ -32,9 +33,16 @@ class MahasiswaController extends GetxController {
   Future<void> addMahasiswa(Mahasiswa mahasiswa) async {
     final response = await http.post(
       Uri.parse(apiUrl),
-      headers: {"Content-Type": "application/json"},
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+      },
       body: json.encode(mahasiswa.toJson()),
     );
+
+    print('Status Mahasiswa: ${response.statusCode}');
+    print('Response Mahasiswa: ${response.body}');
+
     if (response.statusCode == 201) {
       mahasiswaList.add(Mahasiswa.fromJson(json.decode(response.body)));
     } else {
